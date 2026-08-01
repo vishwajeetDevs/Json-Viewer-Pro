@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer Pro</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header-title">JSON Viewer</h1>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search..." autocomplete="off" spellcheck="false" />
+          <button id="matchCase" class="search-toggle" title="Match Case (Alt+C)">Aa</button>
+          <button id="matchExact" class="search-toggle" title="Match Exact Word (Alt+W)">ab</button>
+          <span id="searchCount" class="search-count hidden"></span>
+          <div id="searchControls" class="search-controls hidden">
+            <button id="searchPrev" class="search-nav" title="Previous match (Shift+Enter)">&#9652;</button>
+            <button id="searchNext" class="search-nav" title="Next match (Enter)">&#9662;</button>
+            <button id="clearSearch" class="search-clear" title="Close">&times;</button>
+          </div>
+        </div>
+        <button id="expandAll" class="btn">Expand All</button>
+        <button id="collapseAll" class="btn">Collapse All</button>
+        <button id="closeJson" class="btn btn-close" title="Close JSON Viewer">Close</button>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <button class="tab active" data-tab="tree">Tree View</button>
+      <button class="tab" data-tab="formatted">Formatted</button>
+      <div id="stats" class="stats"></div>
+    </div>
+
+    <div class="content">
+      <div id="treeTab" class="panel active">
+        <div id="treeView" class="tree-view"></div>
+      </div>
+      <div id="formattedTab" class="panel">
+        <pre id="formattedView" class="formatted-view"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+  </div>
+
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 300px;
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      padding: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .brand-icon {
+      font-family: Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #555;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .version {
+      margin-left: auto;
+      font-size: 10px;
+      color: #999;
+      background: #f5f5f5;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #eee;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .steps {
+      list-style: none;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .step-num {
+      width: 18px;
+      height: 18px;
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #555;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <span class="brand-icon">{ }</span>
+    <h1>JSON Viewer</h1>
+    <span class="version">v1.0.2</span>
+  </div>
+
+  <p class="desc">Select JSON text on any webpage, right-click, and view it in a clean tree or formatted layout.</p>
+
+  <div class="label">How to use</div>
+  <ol class="steps">
+    <li class="step"><span class="step-num">1</span> Select JSON text on a webpage</li>
+    <li class="step"><span class="step-num">2</span> Right-click on the selection</li>
+    <li class="step"><span class="step-num">3</span> Click <strong>"View JSON"</strong></li>
+    <li class="step"><span class="step-num">4</span> Explore the tree or formatted view</li>
+  </ol>
+</body>
+</html>

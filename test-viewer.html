@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer Pro — Test</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script>
+    var sampleJson = {
+      "company": "Acme Corp",
+      "founded": 2015,
+      "active": true,
+      "headquarters": {
+        "city": "San Francisco",
+        "state": "California",
+        "country": "USA",
+        "coordinates": { "lat": 37.7749, "lng": -122.4194 }
+      },
+      "employees": [
+        {
+          "id": 1, "name": "Alice Johnson", "role": "CEO",
+          "email": "alice@acme.com",
+          "skills": ["leadership", "strategy", "public speaking"]
+        },
+        {
+          "id": 2, "name": "Bob Smith", "role": "CTO",
+          "email": "bob@acme.com",
+          "skills": ["architecture", "python", "cloud"],
+          "projects": [
+            { "name": "Platform v2", "status": "active", "progress": 72 },
+            { "name": "Data Pipeline", "status": "completed", "progress": 100 }
+          ]
+        },
+        {
+          "id": 3, "name": "Carol Williams", "role": "Designer",
+          "email": "carol@acme.com",
+          "skills": ["UI/UX", "figma", "prototyping"]
+        }
+      ],
+      "products": [
+        { "name": "Widget Pro", "price": 29.99, "inStock": true },
+        { "name": "Gadget Plus", "price": 49.99, "inStock": false },
+        { "name": "Tool Basic", "price": null, "inStock": true }
+      ],
+      "metadata": {
+        "apiVersion": "2.1.0",
+        "lastUpdated": "2026-04-20T10:30:00Z",
+        "deprecated": false,
+        "notes": null
+      }
+    };
+    window.chrome = {
+      storage: { local: { get: function(k, cb) { cb({ jsonData: JSON.stringify(sampleJson) }); } } }
+    };
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header-title">JSON Viewer</h1>
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search..." autocomplete="off" spellcheck="false" />
+          <button id="matchCase" class="search-toggle" title="Match Case (Alt+C)">Aa</button>
+          <button id="matchExact" class="search-toggle" title="Match Exact Word (Alt+W)">ab</button>
+          <span id="searchCount" class="search-count hidden"></span>
+          <div id="searchControls" class="search-controls hidden">
+            <button id="searchPrev" class="search-nav" title="Previous match (Shift+Enter)">&#9652;</button>
+            <button id="searchNext" class="search-nav" title="Next match (Enter)">&#9662;</button>
+            <button id="clearSearch" class="search-clear" title="Close">&times;</button>
+          </div>
+        </div>
+        <button id="expandAll" class="btn">Expand All</button>
+        <button id="collapseAll" class="btn">Collapse All</button>
+        <button id="closeJson" class="btn btn-close" title="Close JSON Viewer">Close</button>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <button class="tab active" data-tab="tree">Tree View</button>
+      <button class="tab" data-tab="formatted">Formatted</button>
+      <div id="stats" class="stats"></div>
+    </div>
+
+    <div class="content">
+      <div id="treeTab" class="panel active">
+        <div id="treeView" class="tree-view"></div>
+      </div>
+      <div id="formattedTab" class="panel">
+        <pre id="formattedView" class="formatted-view"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+  </div>
+
+  <script src="viewer.js"></script>
+</body>
+</html>

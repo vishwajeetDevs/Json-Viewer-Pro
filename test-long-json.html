@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Long JSON - Select and Right-Click</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #667eea;
+      text-align: center;
+    }
+    .instructions {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .json-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-height: 500px;
+      overflow: auto;
+    }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .highlight {
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Test JSON Viewer Extension</h1>
+  
+  <div class="instructions">
+    <h2>Instructions:</h2>
+    <ol>
+      <li>Select the JSON text below (Ctrl+A or drag to select)</li>
+      <li>Right-click on the selected text</li>
+      <li>Click "View JSON" from the context menu</li>
+      <li>Test scrolling in both the Formatted View and Tree View</li>
+    </ol>
+    <div class="highlight">
+      <strong>Note:</strong> The JSON below contains 100+ items to test scrolling functionality with very long JSON data.
+    </div>
+  </div>
+
+  <div class="json-box">
+    <pre id="longJson"></pre>
+  </div>
+
+  <script>
+    // Generate a very long JSON for testing
+    const users = [];
+    for (let i = 1; i <= 100; i++) {
+      users.push({
+        id: i,
+        name: `User ${i}`,
+        email: `user${i}@example.com`,
+        age: 20 + (i % 50),
+        isActive: i % 2 === 0,
+        address: {
+          street: `${i} Main Street`,
+          city: i % 3 === 0 ? "New York" : i % 3 === 1 ? "Los Angeles" : "Chicago",
+          state: i % 3 === 0 ? "NY" : i % 3 === 1 ? "CA" : "IL",
+          zipCode: `${10000 + i}`,
+          coordinates: {
+            latitude: (40.7128 + (i * 0.01)).toFixed(4),
+            longitude: (-74.0060 + (i * 0.01)).toFixed(4)
+          }
+        },
+        phone: `555-${1000 + i}`,
+        company: {
+          name: `Company ${i}`,
+          department: i % 4 === 0 ? "Engineering" : i % 4 === 1 ? "Sales" : i % 4 === 2 ? "Marketing" : "Support",
+          position: i % 5 === 0 ? "Manager" : i % 5 === 1 ? "Director" : i % 5 === 2 ? "Engineer" : i % 5 === 3 ? "Analyst" : "Coordinator",
+          salary: 50000 + (i * 1000)
+        },
+        hobbies: [
+          i % 2 === 0 ? "Reading" : "Writing",
+          i % 3 === 0 ? "Gaming" : "Sports",
+          i % 5 === 0 ? "Cooking" : "Travel"
+        ],
+        social: {
+          twitter: `@user${i}`,
+          linkedin: `linkedin.com/in/user${i}`,
+          github: i % 3 === 0 ? `github.com/user${i}` : null
+        },
+        preferences: {
+          theme: i % 2 === 0 ? "dark" : "light",
+          notifications: {
+            email: true,
+            push: i % 2 === 0,
+            sms: i % 3 === 0
+          },
+          language: i % 4 === 0 ? "en" : i % 4 === 1 ? "es" : i % 4 === 2 ? "fr" : "de"
+        },
+        metadata: {
+          createdAt: new Date(2020 + (i % 5), (i % 12), (i % 28) + 1).toISOString(),
+          updatedAt: new Date(2024, 11, 2).toISOString(),
+          lastLogin: new Date(2024, 10, 30 - (i % 30)).toISOString(),
+          loginCount: i * 10,
+          accountStatus: i % 10 === 0 ? "premium" : "free"
+        }
+      });
+    }
+
+    const longJson = {
+      version: "1.0.0",
+      timestamp: new Date().toISOString(),
+      totalUsers: users.length,
+      statistics: {
+        active: users.filter(u => u.isActive).length,
+        inactive: users.filter(u => !u.isActive).length,
+        premium: users.filter(u => u.metadata.accountStatus === "premium").length,
+        free: users.filter(u => u.metadata.accountStatus === "free").length,
+        averageAge: (users.reduce((sum, u) => sum + u.age, 0) / users.length).toFixed(2),
+        averageSalary: (users.reduce((sum, u) => sum + u.company.salary, 0) / users.length).toFixed(2)
+      },
+      users: users,
+      config: {
+        apiVersion: "v2",
+        rateLimit: {
+          requestsPerMinute: 100,
+          requestsPerHour: 5000,
+          requestsPerDay: 100000
+        },
+        features: {
+          authentication: true,
+          authorization: true,
+          encryption: true,
+          backup: true,
+          monitoring: true
+        }
+      }
+    };
+
+    document.getElementById('longJson').textContent = JSON.stringify(longJson, null, 2);
+  </script>
+</body>
+</html>
+
